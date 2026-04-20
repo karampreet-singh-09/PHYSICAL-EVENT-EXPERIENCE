@@ -1,0 +1,254 @@
+/* Futuristic Space-Age Solarpunk Theme */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --bg-space: #001429;
+    --surface-low: #051d33;
+    --surface-high: #162b42;
+    --surface-glass: rgba(38, 59, 82, 0.4);
+    --accent-emerald: #66dd8b;
+    --accent-gold: #e9c349;
+    --text-stellar: #d1e4ff;
+    --text-dim: #a5bad7;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --transition-warp: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: default;
+}
+
+body {
+    background-color: var(--bg-space);
+    color: var(--text-stellar);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* Atmospheric Background */
+.bg-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, #092137 0%, var(--bg-space) 100%);
+    z-index: -2;
+}
+
+.bg-stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 100px 150px, #fff, rgba(0,0,0,0));
+    background-size: 200px 200px;
+    opacity: 0.1;
+    z-index: -1;
+}
+
+/* Nav Overhaul */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface-glass);
+    backdrop-filter: blur(30px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+    color: white;
+}
+
+.logo span {
+    color: var(--accent-emerald);
+    text-shadow: 0 0 10px rgba(102, 221, 139, 0.5);
+}
+
+.nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    margin: 0 1.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    transition: var(--transition-warp);
+}
+
+.nav-links a:hover {
+    color: var(--accent-emerald);
+    text-shadow: 0 0 10px var(--accent-emerald);
+}
+
+/* Hero Overhaul */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    background: radial-gradient(circle at 50% 80%, rgba(102, 221, 139, 0.05) 0%, transparent 50%);
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(4rem, 15vw, 8rem);
+    font-weight: 700;
+    line-height: 0.9;
+    margin-bottom: 2rem;
+    color: white;
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent-emerald);
+}
+
+/* Futuristic Buttons */
+.btn {
+    padding: 1.2rem 2.5rem;
+    border-radius: 4px; /* Technical sharp yet rounded edges */
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    transition: var(--transition-warp);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: var(--accent-emerald);
+    color: var(--bg-space);
+    border: none;
+    box-shadow: 0 0 20px rgba(102, 221, 139, 0.2);
+}
+
+.btn-primary:hover {
+    background: white;
+    box-shadow: 0 0 40px rgba(102, 221, 139, 0.6);
+    transform: translateY(-5px);
+}
+
+/* Glass Cards */
+.card {
+    background: var(--surface-glass);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 0px; /* Use sharp modernism */
+    padding: 3rem;
+    backdrop-filter: blur(20px);
+    transition: var(--transition-warp);
+}
+
+.card:hover {
+    border-color: var(--accent-emerald);
+    background: rgba(102, 221, 139, 0.03);
+    transform: scale(1.02);
+}
+
+.card h3 {
+    font-family: var(--font-heading);
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+/* Heatmap & Grid UI */
+#heatmap .card {
+    background: #000c18;
+    border: 1px solid var(--accent-gold);
+    clip-path: polygon(0 0, 95% 0, 100% 5%, 100% 100%, 5% 100%, 0 95%);
+}
+
+/* Animations */
+@keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+.live-pulse {
+    background: var(--accent-emerald);
+    box-shadow: 0 0 20px var(--accent-emerald);
+    animation: live-pulse-animation 2s infinite;
+}
+
+/* Technical Labels */
+.tech-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--accent-emerald);
+    margin-bottom: 0.5rem;
+    display: block;
+    opacity: 0.7;
+}
+
+.tech-label::before {
+    content: '[ ';
+}
+
+.tech-label::after {
+    content: ' ]';
+}
+
+/* Glitch Animation */
+.glitch {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch:hover::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 2px;
+    text-shadow: -2px 0 var(--accent-gold);
+    background: var(--bg-space);
+    overflow: hidden;
+    clip: rect(0, 900px, 0, 0);
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 85px, 0); }
+    20% { clip: rect(42px, 9999px, 2px, 0); }
+    40% { clip: rect(13px, 9999px, 93px, 0); }
+    60% { clip: rect(87px, 9999px, 12px, 0); }
+    80% { clip: rect(32px, 9999px, 66px, 0); }
+    100% { clip: rect(15px, 9999px, 3px, 0); }
+}
+
+footer {
+    padding: 6rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    background: #000a1a;
+}
